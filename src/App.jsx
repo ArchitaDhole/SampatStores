@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import products, { categories } from "./products";
 import "./App.css";
@@ -6,6 +5,30 @@ import "./App.css";
 const whatsappNumber = "918779896167";
 const shopHours = "7:00 AM – 10:00 PM";
 const shopLocation = "Bhatwadi, Ghatkopar West, Mumbai, Maharashtra";
+
+const storePhotos = [
+  {
+    src: "/images/storefront.jpg",
+    alt: "Front entrance of Sampat Stores in Bhatwadi, Ghatkopar",
+    title: "Our Storefront",
+    subtitle: "संपत स्टोअर्स · Serving since 1972",
+    className: "store-photo-tall",
+  },
+  {
+    src: "/images/interior-rice.jpg",
+    alt: "Rice and grain sacks displayed inside Sampat Stores",
+    title: "Grains & Rice",
+    subtitle: "A variety of everyday essentials",
+    className: "",
+  },
+  {
+    src: "/images/interior-wide.jpg",
+    alt: "Wide view of the grocery and provisions inside Sampat Stores",
+    title: "Inside the Store",
+    subtitle: "A neighbourhood store built on trust",
+    className: "",
+  },
+];
 
 function App() {
   const [search, setSearch] = useState("");
@@ -25,8 +48,7 @@ function App() {
         product.english.toLowerCase().includes(query);
 
       const matchesCategory =
-        activeCategory === "All" ||
-        product.category === activeCategory;
+        activeCategory === "All" || product.category === activeCategory;
 
       return matchesSearch && matchesCategory;
     });
@@ -100,24 +122,15 @@ function App() {
         </a>
 
         <nav
+          id="mobile-navigation"
           className={`navigation ${menuOpen ? "navigation-open" : ""}`}
           aria-label="Main navigation"
         >
-          <a href="#home" onClick={closeMenu}>
-            मुख्यपृष्ठ <span>Home</span>
-          </a>
-          <a href="#products" onClick={closeMenu}>
-            उत्पादने <span>Products</span>
-          </a>
-          <a href="#about" onClick={closeMenu}>
-            आमच्याबद्दल <span>About</span>
-          </a>
-          <a href="#services" onClick={closeMenu}>
-            सेवा <span>Services</span>
-          </a>
-          <a href="#contact" onClick={closeMenu}>
-            संपर्क <span>Contact</span>
-          </a>
+          <a href="#home" onClick={closeMenu}>मुख्यपृष्ठ <span>Home</span></a>
+          <a href="#products" onClick={closeMenu}>उत्पादने <span>Products</span></a>
+          <a href="#about" onClick={closeMenu}>आमच्याबद्दल <span>About</span></a>
+          <a href="#services" onClick={closeMenu}>सेवा <span>Services</span></a>
+          <a href="#contact" onClick={closeMenu}>संपर्क <span>Contact</span></a>
         </nav>
 
         <a
@@ -179,8 +192,31 @@ function App() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-image">
-              <div className="image-label">
+            <div
+              className="hero-image"
+              style={{ position: "relative", overflow: "hidden" }}
+            >
+              <img
+                src="/images/storefront.jpg"
+                alt="Sampat Stores storefront"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  objectPosition: "center 40%",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: "linear-gradient(180deg, transparent 45%, rgba(15, 35, 22, 0.72))",
+                }}
+              />
+              <div className="image-label" style={{ position: "relative", zIndex: 1 }}>
                 <span>EST.</span>
                 <strong>1972</strong>
                 <small>Serving generations</small>
@@ -219,6 +255,71 @@ function App() {
           </div>
         </section>
 
+        <section
+          className="store-gallery"
+          id="store-gallery"
+          style={{ padding: "82px 8%", background: "#faf9f4" }}
+        >
+          <div className="section-heading">
+            <span className="section-kicker">A GLIMPSE OF OUR STORE</span>
+            <h2>आमचे दुकान <span>| Inside Sampat Stores</span></h2>
+            <p>आमच्या दुकानाची एक छोटीशी झलक · A little look inside our store.</p>
+          </div>
+
+          <div
+            className="store-gallery-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+              gap: "18px",
+              alignItems: "stretch",
+            }}
+          >
+            {storePhotos.map((photo) => (
+              <figure
+                key={photo.src}
+                style={{
+                  margin: 0,
+                  minWidth: 0,
+                  background: "#fff",
+                  border: "1px solid #e9e6da",
+                  borderRadius: "7px",
+                  overflow: "hidden",
+                  boxShadow: "0 8px 24px rgba(24, 55, 37, 0.07)",
+                }}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: "310px",
+                    objectFit: "cover",
+                    objectPosition: photo.src.includes("storefront") ? "center 35%" : "center",
+                  }}
+                />
+                <figcaption style={{ padding: "17px 18px 19px" }}>
+                  <strong
+                    style={{
+                      display: "block",
+                      color: "#183725",
+                      fontSize: "14px",
+                      marginBottom: "5px",
+                    }}
+                  >
+                    {photo.title}
+                  </strong>
+                  <span style={{ color: "#777d72", fontSize: "11px" }}>
+                    {photo.subtitle}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
         <section className="categories-section">
           <div className="section-heading">
             <span className="section-kicker">EXPLORE OUR STORE</span>
@@ -235,7 +336,7 @@ function App() {
                 onClick={() => {
                   setActiveCategory(category.name);
                   document.getElementById("products")?.scrollIntoView({
-                    behavior: "smooth"
+                    behavior: "smooth",
                   });
                 }}
               >
@@ -295,11 +396,7 @@ function App() {
               <option value="name">Name: A to Z</option>
             </select>
 
-            <button
-              type="button"
-              className="clear-filters"
-              onClick={clearFilters}
-            >
+            <button type="button" className="clear-filters" onClick={clearFilters}>
               Clear Filters ↺
             </button>
           </div>
@@ -327,7 +424,6 @@ function App() {
                       ₹{product.price}
                       <small> / kg</small>
                     </strong>
-
                     <button type="button" onClick={() => enquire(product)}>
                       Enquire ↗
                     </button>
@@ -342,9 +438,7 @@ function App() {
               <span>⌕</span>
               <h3>उत्पादने सापडली नाहीत</h3>
               <p>No products found. Try another search.</p>
-              <button type="button" onClick={clearFilters}>
-                Clear Filters
-              </button>
+              <button type="button" onClick={clearFilters}>Clear Filters</button>
             </div>
           )}
 
